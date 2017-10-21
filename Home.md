@@ -30,7 +30,7 @@ Also one Pi can send commands to another Pi, for example a light being physicall
 
 # Is it secure?
 
-Every node (both Raspberry Pis and openHAB server) has its own OpenPGP-key-pair. All requests are thus encrypted (using the logical server's public key) and signed (using the logical client's private key). Of course, the same applies to the response messages.
+Every node (both Raspberry Pis and openHAB-server) has its own OpenPGP-key-pair. All requests are thus encrypted (using the logical server's public key) and signed (using the logical client's private key). Of course, the same applies to the response messages.
 
 _intellihouse_ is thus one of the most secure smart-home-solutions available!
 
