@@ -29,7 +29,9 @@ Once this is running, you connect to this machine via SSH as user _root_. The _i
 
 On your Raspberry Pi, you must first install Java:
 
-`apt install oracle-java8-jdk`
+`apt install oracle-java8-jdk mc`
+
+Note, that we also install `mc`, because not only is the midnight commander extremely useful, but also `mcedit` is a great text editor.
 
 ### Download and install _house.intelli.raspi_
 
@@ -54,9 +56,11 @@ Run: `/opt/house.intelli.raspi/bin/house.intelli.raspi`
 
 ### Configure hardware and connection to openHAB-server
 
-During its first start, it creates an initial configuration in `/root/.intellihouse/`. You must adapt it to your environment.
+During its first start, _house.intelli.raspi_ creates an initial configuration in `/root/.intellihouse/`. You must adapt it to your environment.
 
 Everything is configured using a Spring XML file: `/root/.intellihouse/spring-context-local.xml`
+
+Read more here under [Spring XML intellihouse hardware].
 
 
 ### Add a cron job
@@ -65,9 +69,13 @@ In order to automatically start _house.intelli.raspi_ when the Raspberry Pi boot
 
 `crontab -e`
 
+Select midnight commander's editor `mcedit` when asked which editor to use (you can change later again via `select-editor`).
 
-@reboot ( /opt/house.intelli.raspi/bin/house.intelli.raspi >> /tmp/house.intelli.raspi_reboot.log 2>&1 ) &
+At the end of the cron table, you add this line:
 
+`@reboot ( /opt/house.intelli.raspi/bin/house.intelli.raspi >> /tmp/house.intelli.raspi_reboot.log 2>&1 ) &`
+
+Save and exit (F2 + F10).
 
 
 ## Securing the system
