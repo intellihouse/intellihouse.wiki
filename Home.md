@@ -13,8 +13,8 @@ blinds --------| (gpio)
 lights ---- kitchen-raspi ------|
                                 |
 fan -----------|                |
-blinds --------|                |
-key-buttons ---| (gpio)         | (ethernet)
+blinds --------|                | (ethernet)
+key-buttons ---| (gpio)         |
 lights ---- livingroom-raspi ---|-- openHAB-server ---- browser/tablet/phone
                                 |
 lights ------ bedroom-raspi ----|
