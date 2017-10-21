@@ -62,6 +62,8 @@ Everything is configured using a Spring XML file: `/root/.intellihouse/spring-co
 
 Read more here under [[Spring XML intellihouse hardware]].
 
+You must restart _house.intelli.raspi_ after changing its `spring-context-local.xml`!
+
 
 ### Add a cron job
 
