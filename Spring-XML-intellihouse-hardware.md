@@ -30,6 +30,33 @@ If the physical button gives a HI on the GPIO pin when we would expect a LO and 
 </bean>
 ```
 
+## Remote button
+
+If a button is physically connected to another Raspberry Pi, you can use a `KeyButtonSensorRemote` instead of a locally connected `KeyButtonSensorImpl`:
+
+```
+<bean id="verandaKeyButtonRemote0" class="house.intelli.raspi.KeyButtonSensorRemote">
+    <property name="remoteBeanRef">
+        <bean class="house.intelli.raspi.RemoteBeanRef">
+            <property name="hostId" value="white-tower-030" />
+            <property name="beanId" value="verandaKeyButton0" />
+        </bean>
+    </property>
+</bean>
+```
+
+In this example, the physical button is registered on the host `white-tower-030` like this:
+
+```
+<bean id="verandaKeyButton0" class="house.intelli.raspi.KeyButtonSensorImpl">
+    <property name="pin" ref="GPIO_13" />
+</bean>
+```
+
+While a `KeyButtonSensorImpl` addresses the physical button via the local GPIO `pin` property, the `KeyButtonSensorRemote` uses a `RemoteBeanRef` which addresses a separate host (via the `hostId`) and the real `KeyButtonSensorImpl`'s `id` (via the `beanId`).
+
+Of course, when using OpenPGP (strongly recommended!), the two Raspberry Pis must both have each other's public key and there must be a chain-of-trust (in my case both public keys are signed by the openHAB-server).
+
 
 # Actor
 
