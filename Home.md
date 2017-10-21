@@ -6,11 +6,21 @@ The idea is to put one (or more) Raspberry-Pi in every room and connect the hard
 
 # Example setup
 
-`kitchen-raspi <------|`
-`                     |`
-`livingroom-raspi <---|-> openHAB-server <----> browser/tablet/phone`
-`                     |`
-`bedroom-raspi <------|`
+```
+
+key-buttons ---|
+blinds --------| (gpio)
+lights ---- kitchen-raspi ------|
+                                |
+fan -----------|                |
+blinds --------|                |
+key-buttons ---| (gpio)         | (ethernet)
+lights ---- livingroom-raspi ---|-- openHAB-server ---- browser/tablet/phone
+                                |
+lights ------ bedroom-raspi ----|
+blinds --------| (gpio)
+key-buttons ---|
+```
 
 # How do the nodes communicate?
 
