@@ -10,6 +10,7 @@ A sensor reads data from the real world.
 
 No matter what type of button -- whether it's a fancy [reed switch](https://en.wikipedia.org/wiki/Reed_switch)
 or a classic [light switch](https://en.wikipedia.org/wiki/Light_switch), whether it's [latching](https://en.wikipedia.org/wiki/Latching_switch) or [non-latching](https://en.wikipedia.org/wiki/Push_switch) --, it always is represented by a `KeyButtonSensorImpl` like in this example:
+
 ```
 <bean id="bedroomKeyButton" class="house.intelli.raspi.KeyButtonSensorImpl">
     <property name="pin" ref="GPIO_10" />
@@ -18,12 +19,78 @@ or a classic [light switch](https://en.wikipedia.org/wiki/Light_switch), whether
 
 This instantiates an object named "bedroomKeyButton" monitoring the [GPIO pin 10 (physical pin 24)](http://pi4j.com/pins/model-3b-rev1.html). It implements the interface `KeyButtonSensor` and can thus be used with all other objects supporting this interface.
 
+If the physical button gives a HI on the GPIO pin when we would expect a LO and vice-versa, we can invert the signal easily by adding the `inverse` property:
+
+```
+<bean id="bedroomKeyButton" class="house.intelli.raspi.KeyButtonSensorImpl">
+    <property name="pin" ref="GPIO_10" />
+    <property name="inverse" value="true" />
+</bean>
+```
+
 
 # Actor
 
 An actor changes the real world.
 
+## Relay
+
+The most simple output is a [relay](https://en.wikipedia.org/wiki/Relay): Switch a device in the real world on or off.
+
+Of course, the actual electronics don't matter -- this might be a thyristor or a transistor rather than a relay --, but in most cases, this actually is a relay (with [some driver electronics](https://github.com/intellihouse/intellihouse/blob/master/house.intelli/house.intelli.raspi/electronics/Relay_Raspi_interface.dia) containing a transistor and other stuff). What matters, is that this is an output with two states: on or off.
+
+```
+<bean id="bedroomPowerSupply" class="house.intelli.raspi.RelayActorImpl">
+    <property name="pin" ref="GPIO_07" />
+</bean>
+```
+
+This causes an object named `bedroomPowerSupply` implementing the interface `RelayActor` to be instantiated on GPIO pin 7.
+
+
+## Dimmer
+
+In order to dim a light (using pulse-width-modulation, PWM), we can add a `DimmerActorImpl`:
+```
+<bean id="bedroomLight0" class="house.intelli.raspi.DimmerActorImpl">
+    <property name="pin" ref="GPIO_01" />
+</bean>
+```
+
+This instantiates an object with the name `bedroomLight0` implementing the `DimmerActor` interface and giving an output PWM signal on the GPIO pin 1.
+
 
 # Controller
 
 A controller makes use of sensors and actors to do something meaningful.
+
+## Light controller
+
+The `LightControllerImpl` combines at least one `KeyButton` with at least one `DimmerActor` and an (optional) `RelayActor` (or multiple of them):
+
+```
+<bean id="bedroomLightController" class="house.intelli.raspi.LightControllerImpl">
+    <property name="keyButtons">
+        <list>
+            <ref bean="bedroomKeyButton" />
+        </list>
+    </property>
+    <property name="lights">
+        <list>
+            <ref bean="bedroomLight0" />
+            <ref bean="bedroomLight1" />
+        </list>
+    </property>
+    <property name="powerSupplies">
+        <list>
+            <ref bean="bedroomPowerSupply" />
+        </list>
+    </property>
+</bean>
+```
+
+The `LightControllerImpl` gets notified by any of its registered key-buttons. When the user presses one of the keys quickly, it toggles the lights between on and off. When the user holds a key pressed for a few seconds, the lights are slowly dimmed brighter or darker (it switches the direction back and forth).
+
+Whenever one of the lights is on (dimmed state > 0%), the controller automatically powers on its power-supplies. If all lights are off (dimmed state = 0%), the controller powers off all its power-supplies.
+
+The `LightControllerImpl` also implements the `DimmerActor` interface and can therefore be addressed by openHAB as a single (composite) light.
