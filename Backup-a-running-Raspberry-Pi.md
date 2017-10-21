@@ -26,8 +26,10 @@ I also read the command `dphys-swapfile swapoff` somewhere, but I don't think it
 
 Now, we can switch the SD card to read-only. `mount -o remount,ro /` did *not* work -- it said the device was busy. But I found a way:
 
-`mount -o remount,ro /boot`
-`echo u > /proc/sysrq-trigger`
+```
+mount -o remount,ro /boot
+echo u > /proc/sysrq-trigger
+```
 
 Check, whether the devices are really read-only, by using `mount`. It should display "ro" (instead of "rw") for "/" and "/boot"!
 
