@@ -1,4 +1,4 @@
-All hardware devices are configured via `/root/.intellihouse/spring-context-local.xml`. When you start _house.intelli.raspi_ on your Raspberry Pi, this file is automatically created (if it does not yet exist) with some example contents.
+All hardware devices are configured via `/root/.intellihouse/spring-context-local.xml`. When you start _house.intelli.raspi_ on your Raspberry Pi, this file is automatically created (if it does not yet exist) [with some example contents](https://github.com/intellihouse/intellihouse/blob/master/house.intelli/house.intelli.raspi/src/main/resources/house/intelli/raspi/spring-context-local.xml).
 
 Here's explained how you can wire your Raspi and set up the devices:
 
@@ -94,3 +94,40 @@ The `LightControllerImpl` gets notified by any of its registered key-buttons. Wh
 Whenever one of the lights is on (dimmed state > 0%), the controller automatically powers on its power-supplies. If all lights are off (dimmed state = 0%), the controller powers off all its power-supplies.
 
 The `LightControllerImpl` also implements the `DimmerActor` interface and can therefore be addressed by openHAB as a single (composite) light.
+
+## Relay controller
+
+Sometimes, you might not need to dim a light, but just switch it on and off. That can be easily done with a `RelayControllerImpl`:
+
+<bean id="auxiliaryLightController" class="house.intelli.raspi.RelayControllerImpl">
+    <property name="keyButtons">
+        <list>
+            <ref bean="auxiliaryKeyButton" />
+        </list>
+    </property>
+    <property name="powerSupplies">
+        <list>
+            <ref bean="auxiliaryPowerSupply" />
+        </list>
+    </property>
+</bean>
+
+Whenever someone enters the auxiliary room and presses (and immediately releases) the push-button, the power-supply is switched on -- or off.
+
+If the door contains a sensor and you want the lights to be automatically switched on, whenever the door is open (and switched off, when the door is closed), all you need to do is add the `latching` property like this:
+
+```
+<bean id="storageLightController" class="house.intelli.raspi.RelayControllerImpl">
+    <property name="latching" value="true" />
+    <property name="keyButtons">
+        <list>
+            <ref bean="storageDoorSensor" />
+        </list>
+    </property>
+    <property name="powerSupplies">
+        <list>
+            <ref bean="storagePowerSupply" />
+        </list>
+    </property>
+</bean>
+```
