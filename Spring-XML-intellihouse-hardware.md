@@ -99,6 +99,7 @@ The `LightControllerImpl` also implements the `DimmerActor` interface and can th
 
 Sometimes, you might not need to dim a light, but just switch it on and off. That can be easily done with a `RelayControllerImpl`:
 
+```
 <bean id="auxiliaryLightController" class="house.intelli.raspi.RelayControllerImpl">
     <property name="keyButtons">
         <list>
@@ -111,6 +112,7 @@ Sometimes, you might not need to dim a light, but just switch it on and off. Tha
         </list>
     </property>
 </bean>
+```
 
 Whenever someone enters the auxiliary room and presses (and immediately releases) the push-button, the power-supply is switched on -- or off.
 
