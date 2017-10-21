@@ -60,7 +60,7 @@ During its first start, _house.intelli.raspi_ creates an initial configuration i
 
 Everything is configured using a Spring XML file: `/root/.intellihouse/spring-context-local.xml`
 
-Read more here under [Spring XML intellihouse hardware].
+Read more here under [[Spring XML intellihouse hardware]].
 
 
 ### Add a cron job
@@ -108,5 +108,5 @@ org.openhab.binding.intellihouse.servlet.RpcServlet:localHostId=white-tower-open
 org.openhab.binding.intellihouse.servlet.RpcServlet:pgpPassphrase=xxxGEHEIMxxx
 ```
 
-The `HttpRpcServerTransportProvider` (without "Pgp") is the default -- and fine for a first test. In a productive system, you must always use OpenPGP!!!
+The `HttpRpcServerTransportProvider` (without "Pgp") is the default -- and fine for a first test. But in a productive system, you really should always use OpenPGP!!!
 
