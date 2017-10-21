@@ -32,7 +32,7 @@ Every node can be logical client (sending a request + waiting for a response) or
 
 # Is it secure?
 
-Every node (both Raspberry Pis and openHAB-server) has its own **OpenPGP**-key-pair. All requests are thus encrypted (using the logical server's public key) and signed (using the logical client's private key). Of course, the same applies to the response messages.
+Every node (both Raspberry Pis and openHAB-server) has its own **OpenPGP**-key-pair. All requests are thus encrypted (using the logical server's public key) and signed (using the logical client's private key). Of course, the same applies to the response messages (signed by the logical server's private key and encrypted with the logical client's public key).
 
 _intellihouse_ is thus one of the **most secure** smart-home-solutions available!
 
