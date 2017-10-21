@@ -1,5 +1,7 @@
 All hardware devices are configured via `/root/.intellihouse/spring-context-local.xml`. When you start _house.intelli.raspi_ on your Raspberry Pi, this file is automatically created (if it does not yet exist) [with some example contents](https://github.com/intellihouse/intellihouse/blob/master/house.intelli/house.intelli.raspi/src/main/resources/house/intelli/raspi/spring-context-local.xml).
 
+**Important:** You must restart _house.intelli.raspi_ after changing its `spring-context-local.xml`!
+
 Here's explained how you can wire your Raspi and set up the devices:
 
 # Sensor
