@@ -1,3 +1,7 @@
+Shutting down the Raspberry Pi, removing its SD card and putting this card into a computer having a card reader is painful -- especially, if the Raspberry Pi works inside a suspended ceiling or is otherwise not easily accessible.
+
+But hey, it's GNU/Linux (and not a shitty Windoof). Thus, you can easily copy the raw SD data while the Raspberry Pi is running -- over your LAN to another computer (e.g. your workstation)!
+
 ### SSH to the Raspberry Pi
 
 `ssh root@livingroom-raspi`
