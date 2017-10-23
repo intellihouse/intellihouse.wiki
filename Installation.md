@@ -82,33 +82,6 @@ Save and exit (F2 + F10).
 
 ## Securing the system
 
-### Create OpenPGP-key-pair on openHAB-server
+Once you got everything running, you should secure things. It is strongly recommended, not to use plain HTTP in production! Use plain HTTP for your experiments to get things functional, quickly, but never use it for the real thing!
 
-TBD
-
-### Create OpenPGP-key-pair on Raspberry Pi
-
-TBD
-
-### Copy public key from openHAB-server to Raspberry Pi and sign it
-
-TBD
-
-### Copy public key from Raspberry Pi to openHAB-server and sign it
-
-TBD
-
-### Configure the openHAB-intellihouse-plug-in
-
-Create the file `${openhab}/conf/services/RpcServlet.cfg` with the following contents:
-
-```
-#org.openhab.binding.intellihouse.servlet.RpcServlet:transportProvider=house.intelli.core.rpc.HttpRpcServerTransportProvider
-
-org.openhab.binding.intellihouse.servlet.RpcServlet:transportProvider=house.intelli.pgp.rpc.PgpHttpRpcServerTransportProvider
-org.openhab.binding.intellihouse.servlet.RpcServlet:localHostId=white-tower-openhab
-org.openhab.binding.intellihouse.servlet.RpcServlet:pgpPassphrase=xxxGEHEIMxxx
-```
-
-The `HttpRpcServerTransportProvider` (without "Pgp") is the default -- and fine for a first test. But in a productive system, you really should always use OpenPGP!!!
-
+[[Securing intellihouse]] explains how to turn your house into a digital fortress ;-)
