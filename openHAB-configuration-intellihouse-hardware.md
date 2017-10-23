@@ -52,7 +52,7 @@ All of these *items* are controlled by the same raspi named "host020" in the `*.
 
 This one raspi provides two *things*: One for all devices of type "switch" and one for all devices of type "dimmer".
 
-The name following after the *item*'s prefix -- e.g. "verandaLight0" following "intellihouse:dimmer:host020:" -- is Spring's bean-id declared in the `spring-context-local.xml` on the raspi -- e.g. like this:
+The name following after the *item*'s prefix -- e.g. "verandaLight0" after "intellihouse:dimmer:host020:" -- is Spring's bean-id declared in the `spring-context-local.xml` on the raspi -- e.g. like this:
 
 ```
 <bean id="verandaLight0" class="house.intelli.raspi.DimmerActorImpl">
