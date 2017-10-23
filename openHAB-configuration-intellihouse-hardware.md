@@ -8,7 +8,7 @@ Before you continue reading this page, I recommend to first read the [overview o
 
 # Things
 
-Things are managed in `*.things` files.
+*Things* are declared in `*.things` files.
 
 In the context of intellihouse, a *thing* is a *device type* managed by a *single* Raspberry Pi. Take this excerpt from my productive `whitetower.things` file:
 
@@ -28,6 +28,8 @@ Here are more infos about *things* on the openHAB site:
 * [Configuration / Things](http://docs.openhab.org/configuration/things.html)
 
 # Items
+
+*Items* are declared in `*.items` files.
 
 Every item represents a property of the house. For example, every dimmable light is such a property. A single dimmable light might even have 2 items: One for the brightness and one for the colour.
 
