@@ -70,7 +70,7 @@ Here are more infos about *items* on the openHAB site:
 
 ## Switch
 
-A switch can set a real-world-object in 2 different states, usually "on" and "off".
+A switch can set a real-world-object to 1 of 2 different states, usually "on" or "off".
 
 * Item type: `Switch`
 * Thing type: `switch`
