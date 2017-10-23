@@ -86,7 +86,7 @@ In order to dim a light (using pulse-width-modulation, PWM), we can add a `Dimme
 </bean>
 ```
 
-This instantiates an object with the name `bedroomLight0` implementing the `DimmerActor` interface and giving an output PWM signal on the GPIO pin 1.
+This instantiates an object with the name `bedroomLight0` implementing the `DimmerActor` interface and giving an output PWM signal on the GPIO pin 1. The [circuit diagram is here](https://github.com/intellihouse/intellihouse/blob/master/house.intelli/house.intelli.raspi/electronics/LED_Raspi_interface.dia).
 
 
 # Controller
