@@ -39,3 +39,7 @@ The `HttpRpcServerTransportProvider` (without "Pgp") is the default -- and fine 
 Declare the bean with id `rpcClientTransportProvider` to be of type `house.intelli.pgp.rpc.PgpHttpRpcClientTransportProvider` and provide its properties.
 
 TBD
+
+## Apache2 for HTTPS and authentication
+
+https://community.openhab.org/t/apache2-reverse-proxy-with-ldap-authentication-https-and-url-path-prefix/25867
