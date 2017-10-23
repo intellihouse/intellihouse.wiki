@@ -36,16 +36,16 @@ Every item represents a property of the house. For example, every dimmable light
 Here an excerpt from my productive `whitetower.items` file:
 
 ```
-Switch Auxiliary02_Light0          "Light 0"  (Auxiliary02, Lights) { channel = "intellihouse:switch:host020:auxiliaryLightController" }
+Switch Auxiliary02_LightAll          "Light Auxiliary02 All"  (Auxiliary02, Lights) { channel = "intellihouse:switch:host020:auxiliaryLightController" }
 
 Dimmer Room02_LightGarageAll         "Light Garage All"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:garageLightController"}
-Dimmer Room02_Light0                 "Light 0"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:garageLight0"}
-Dimmer Room02_Light1                 "Light 1"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:garageLight1"}
-Dimmer Room02_Light2                 "Light 2"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:garageLight2"}
+Dimmer Room02_Light0                 "Light Garage 0"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:garageLight0"}
+Dimmer Room02_Light1                 "Light Garage 1"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:garageLight1"}
+Dimmer Room02_Light2                 "Light Garage 2"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:garageLight2"}
 
 Dimmer Room02_LightVerandaAll        "Light Veranda All"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:verandaLightController"}
-Dimmer Room02_Light3                 "Light 3"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:verandaLight0"}
-Dimmer Room02_Light4                 "Light 4"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:verandaLight1"}
+Dimmer Room02_Light3                 "Light Veranda 3"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:verandaLight0"}
+Dimmer Room02_Light4                 "Light Veranda 4"  (Room02, Lights)  {channel = "intellihouse:dimmer:host020:verandaLight1"}
 ```
 
 All of these *items* are controlled by the same raspi named "host020" in the `*.things` files, i.e. having the host-id "white-tower-020".
@@ -60,7 +60,7 @@ The name following after the *item*'s prefix -- e.g. "verandaLight0" following "
 </bean>
 ```
 
-Thus, every Spring *bean* on the raspi is represented in openHAB by a *channel* used in an *item* -- if it is supported by openHAB, i.e. can be adressed. Of course, not all Spring *beans* can be controlled by openHAB. Only those that represent actual controllable devices.
+Thus, every Spring *bean* on the raspi is represented in openHAB by a *channel* used in an *item* -- if it is supported by openHAB, i.e. can be read (a sensor) or modified (an actor). Of course, not all Spring *beans* can be controlled by openHAB. Only those that represent actual controllable devices.
 
 Here are more infos about *items* on the openHAB site:
 
@@ -68,6 +68,28 @@ Here are more infos about *items* on the openHAB site:
 * [Configuration / Items](http://docs.openhab.org/configuration/items.html)
 
 
+## Switch
+
+A switch can set a real-world-object in 2 different states, usually "on" and "off".
+
+* Item type: `Switch`
+* Thing type: `switch`
+* Java interface: `house.intelli.raspi.RelayActor`
+* Java implementations:
+  * `house.intelli.raspi.RelayActorImpl`
+  * `house.intelli.raspi.RelayControllerImpl`
+
+
+## Dimmer
+
+A dimmer can modify a real-world-object gradually -- from 0%...100%.
+
+* Item type: `Dimmer`
+* Thing type: `dimmer`
+* Java interface: `house.intelli.raspi.DimmerActor`
+* Java implementations:
+  * `house.intelli.raspi.DimmerActorImpl`
+  * `house.intelli.raspi.LightControllerImpl`
 
 
 # Sitemap
