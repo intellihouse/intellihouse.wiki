@@ -1,4 +1,4 @@
-An openHAB configuration consists at least of 3 files:
+An openHAB configuration consists of at least 3 files:
 * Things
 * Items
 * Sitemap
