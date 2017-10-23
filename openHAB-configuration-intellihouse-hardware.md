@@ -94,7 +94,7 @@ A dimmer can modify a real-world-object gradually -- from 0%...100%.
 
 # Sitemap
 
-The sitemap declares what *items* exist and how to organize them -- in frames and groups.
+The sitemap declares what *items* exist and how to organize them in the UI.
 
 Please read the page [Sitemaps](http://docs.openhab.org/configuration/sitemaps.html) in the openHAB documentation.
 
