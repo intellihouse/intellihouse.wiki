@@ -184,7 +184,7 @@ In the following example, the `kitchenLightController` and the `laundryLightCont
     </property>
 </bean>
 ```
-Because each light-controller exclusively controls a relay-actor (as power-supply), we introduce two virtual relay-actors, which we assign to the light-controllers. These virtual actors are then combined by the `kitchenLaundryPowerSupplyGroup` (an ORing group, i.e. a group that energizes its output as soon as at least one of its inputs are energized).
+Because each light-controller exclusively controls a relay-actor (as power-supply), we introduce two virtual relay-actors, which we assign to the light-controllers. These virtual actors are then combined by the `kitchenLaundryPowerSupplyGroup` (an ORing group, i.e. a group that energizes its output as soon as at least one of its inputs is energized).
 
 
 ## Relay controller
