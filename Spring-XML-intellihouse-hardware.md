@@ -129,60 +129,60 @@ The `LightControllerImpl` also implements the `DimmerActor` interface and can th
 In the following example, the `kitchenLightController` and the `laundryLightController` share the single power-supply `kitchenLaundryPowerSupply`:
 
 ```
-    <bean id="kitchenLaundryPowerSupply" class="house.intelli.raspi.RelayActorImpl">
-        <property name="pin" ref="GPIO_15" />
-    </bean>
+<bean id="kitchenLaundryPowerSupply" class="house.intelli.raspi.RelayActorImpl">
+    <property name="pin" ref="GPIO_15" />
+</bean>
 
-    <bean id="kitchenPowerSupply" class="house.intelli.raspi.RelayActorVirtual" />
+<bean id="kitchenPowerSupply" class="house.intelli.raspi.RelayActorVirtual" />
 
-    <bean id="laundryPowerSupply" class="house.intelli.raspi.RelayActorVirtual" />
+<bean id="laundryPowerSupply" class="house.intelli.raspi.RelayActorVirtual" />
 
-    <bean id="kitchenLaundryPowerSupplyGroup" class="house.intelli.raspi.RelayActorGroupOr">
-        <property name="input">
-            <list>
-                <ref bean="kitchenPowerSupply" />
-                <ref bean="laundryPowerSupply" />
-            </list>
-        </property>
-        <property name="output" ref="kitchenLaundryPowerSupply" />
-    </bean>
+<bean id="kitchenLaundryPowerSupplyGroup" class="house.intelli.raspi.RelayActorGroupOr">
+    <property name="input">
+        <list>
+            <ref bean="kitchenPowerSupply" />
+            <ref bean="laundryPowerSupply" />
+        </list>
+    </property>
+    <property name="output" ref="kitchenLaundryPowerSupply" />
+</bean>
 
-    <bean id="kitchenLightController" class="house.intelli.raspi.LightControllerImpl">
-        <property name="keyButtons">
-            <list>
-                <ref bean="kitchenKeyButton" />
-            </list>
-        </property>
-        <property name="lights">
-            <list>
-                <ref bean="kitchenLight0" />
-                <ref bean="kitchenLight1" />
-            </list>
-        </property>
-        <property name="powerSupplies">
-            <list>
-                <ref bean="kitchenPowerSupply" />
-            </list>
-        </property>
-    </bean>
+<bean id="kitchenLightController" class="house.intelli.raspi.LightControllerImpl">
+    <property name="keyButtons">
+        <list>
+            <ref bean="kitchenKeyButton" />
+        </list>
+    </property>
+    <property name="lights">
+        <list>
+            <ref bean="kitchenLight0" />
+            <ref bean="kitchenLight1" />
+        </list>
+    </property>
+    <property name="powerSupplies">
+        <list>
+            <ref bean="kitchenPowerSupply" />
+        </list>
+    </property>
+</bean>
 
-    <bean id="laundryLightController" class="house.intelli.raspi.LightControllerImpl">
-        <property name="keyButtons">
-            <list>
-                <ref bean="laundryKeyButton" />
-            </list>
-        </property>
-        <property name="lights">
-            <list>
-                <ref bean="laundryLight0" />
-            </list>
-        </property>
-        <property name="powerSupplies">
-            <list>
-                <ref bean="laundryPowerSupply" />
-            </list>
-        </property>
-    </bean>
+<bean id="laundryLightController" class="house.intelli.raspi.LightControllerImpl">
+    <property name="keyButtons">
+        <list>
+            <ref bean="laundryKeyButton" />
+        </list>
+    </property>
+    <property name="lights">
+        <list>
+            <ref bean="laundryLight0" />
+        </list>
+    </property>
+    <property name="powerSupplies">
+        <list>
+            <ref bean="laundryPowerSupply" />
+        </list>
+    </property>
+</bean>
 ```
 Because each light-controller exclusively controls a relay-actor (as power-supply), we introduce two virtual relay-actors, which we assign to the light-controllers. These virtual actors are then combined by the `kitchenLaundryPowerSupplyGroup` (an ORing group, i.e. a group that energizes its output as soon as at least one of its inputs are energized).
 
