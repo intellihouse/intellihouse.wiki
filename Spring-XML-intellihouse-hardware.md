@@ -124,6 +124,68 @@ Whenever one of the lights is on (dimmed state > 0%), the controller automatical
 
 The `LightControllerImpl` also implements the `DimmerActor` interface and can therefore be addressed by openHAB as a single (composite) light.
 
+### Multiple light-controllers share a single power-supply
+
+In the following example, the `kitchenLightController` and the `laundryLightController` share the single power-supply `kitchenLaundryPowerSupply`:
+
+```
+    <bean id="kitchenLaundryPowerSupply" class="house.intelli.raspi.RelayActorImpl">
+        <property name="pin" ref="GPIO_15" />
+    </bean>
+
+    <bean id="kitchenPowerSupply" class="house.intelli.raspi.RelayActorVirtual" />
+
+    <bean id="laundryPowerSupply" class="house.intelli.raspi.RelayActorVirtual" />
+
+    <bean id="kitchenLaundryPowerSupplyGroup" class="house.intelli.raspi.RelayActorGroupOr">
+        <property name="input">
+            <list>
+                <ref bean="kitchenPowerSupply" />
+                <ref bean="laundryPowerSupply" />
+            </list>
+        </property>
+        <property name="output" ref="kitchenLaundryPowerSupply" />
+    </bean>
+
+    <bean id="kitchenLightController" class="house.intelli.raspi.LightControllerImpl">
+        <property name="keyButtons">
+            <list>
+                <ref bean="kitchenKeyButton" />
+            </list>
+        </property>
+        <property name="lights">
+            <list>
+                <ref bean="kitchenLight0" />
+                <ref bean="kitchenLight1" />
+            </list>
+        </property>
+        <property name="powerSupplies">
+            <list>
+                <ref bean="kitchenPowerSupply" />
+            </list>
+        </property>
+    </bean>
+
+    <bean id="laundryLightController" class="house.intelli.raspi.LightControllerImpl">
+        <property name="keyButtons">
+            <list>
+                <ref bean="laundryKeyButton" />
+            </list>
+        </property>
+        <property name="lights">
+            <list>
+                <ref bean="laundryLight0" />
+            </list>
+        </property>
+        <property name="powerSupplies">
+            <list>
+                <ref bean="laundryPowerSupply" />
+            </list>
+        </property>
+    </bean>
+```
+
+
 ## Relay controller
 
 Sometimes, you might not need to dim a light, but just switch it on and off. That can be easily done with a `RelayControllerImpl`:
