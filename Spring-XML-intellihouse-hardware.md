@@ -230,7 +230,7 @@ Sometimes, you might want to combine multiple physical light-controllers to coop
 ```
 Important: You do not need to declare this redundantly! Only one of the multiple light-controllers taking part in a federation needs to declare its peers.
 
-Important 2: If you ever remove one of the federated peers, you must reboot all the physical devices taking part in the federation! Otherwise the removed peer pops up, again, because they currently merge the federation purely additively.
+Important 2: If you ever remove one of the federated peers, you must reboot all the physical devices taking part in the federation! Otherwise the removed peer pops up, again, because they currently merge the federation purely additively. The reboot of all the devices must happen within the same minute (the more simultaneous, the better) to avoid the federation setup from happening with old data (if at least one of the devices was not yet restarted).
 
 
 ## Relay controller
