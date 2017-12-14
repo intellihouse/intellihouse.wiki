@@ -37,7 +37,7 @@ If a button is physically connected to another Raspberry Pi, you can use a `KeyB
 ```
 <bean id="verandaKeyButtonRemote0" class="house.intelli.raspi.KeyButtonSensorRemote">
     <property name="remoteBeanRef">
-        <bean class="house.intelli.raspi.RemoteBeanRef">
+        <bean class="house.intelli.core.rpc.RemoteBeanRef">
             <property name="hostId" value="white-tower-030" />
             <property name="beanId" value="verandaKeyButton0" />
         </bean>
