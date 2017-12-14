@@ -187,6 +187,52 @@ In the following example, the `kitchenLightController` and the `laundryLightCont
 Because each light-controller exclusively controls a relay-actor (as power-supply), we introduce two virtual relay-actors, which we assign to the light-controllers. These virtual actors are then combined by the `kitchenLaundryPowerSupplyGroup` (an ORing group, i.e. a group that energizes its output as soon as at least one of its inputs is energized).
 
 
+### Combine multiple physical light-controllers into a single federated light-controller
+
+Sometimes, you might want to combine multiple physical light-controllers to cooperate as one single large light-controller (e.g. the multiple floors of a staircase). This can be done by adding `federatedLightControllers` to _one_ of the member-light-controllers:
+
+```
+<bean id="corridorLightController" class="house.intelli.raspi.LightControllerImpl">                                                                             
+    <property name="autoOffPeriod" value="300" />                                                                                                           
+    <property name="federatedLightControllers">                                                                                                             
+        <list>                                                                                                                                          
+            <bean class="house.intelli.core.rpc.RemoteBeanRef">                                                                                     
+                <property name="hostId" value="white-tower-030" />                                                                              
+                <property name="beanId" value="corridorLightController" />                                                                      
+            </bean>                                                                                                                                 
+            <bean class="house.intelli.core.rpc.RemoteBeanRef">                                                                                     
+                <property name="hostId" value="white-tower-100" />                                                                              
+                <property name="beanId" value="corridorLightController" />                                                                      
+            </bean>                                                                                                                                 
+            <bean class="house.intelli.core.rpc.RemoteBeanRef">                                                                                     
+                <property name="hostId" value="white-tower-200" />                                                                              
+                <property name="beanId" value="corridorLightController" />                                                                      
+            </bean>                                                                                                                                 
+        </list>                                                                                                                                         
+    </property>                                                                                                                                             
+    <property name="keyButtons">                                                                                                                            
+        <list>                                                                                                                                          
+            <ref bean="corridorKeyButton" />                                                                                                        
+        </list>                                                                                                                                         
+    </property>                                                                                                                                             
+    <property name="lights">                                                                                                                                
+        <list>                                                                                                                                          
+            <ref bean="corridorLight0" />                                                                                                           
+            <ref bean="corridorLight1" />                                                                                                           
+        </list>                                                                                                                                         
+    </property>                                                                                                                                             
+    <property name="powerSupplies">                                                                                                                         
+        <list>                                                                                                                                          
+            <ref bean="corridorPowerSupply" />                                                                                                      
+        </list>                                                                                                                                         
+    </property>                                                                                                                                             
+</bean>                                                                                                                                                         
+```
+Important: You do not need to declare this redundantly! Only one of the multiple light-controllers taking part in a federation needs to declare its peers.
+
+Important 2: If you ever remove one of the federated peers, you must reboot all the physical devices taking part in the federation! Otherwise the removed peer pops up, again, because they currently merge the federation purely additively.
+
+
 ## Relay controller
 
 Sometimes, you might not need to dim a light, but just switch it on and off. That can be easily done with a `RelayControllerImpl`:
