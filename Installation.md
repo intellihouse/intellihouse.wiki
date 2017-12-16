@@ -6,18 +6,9 @@ Make sure your openHAB-server runs fine, before you continue!
 
 ## Download and install the openHAB-plug-in
 
-Download all [JAR files here from our build server (under "Build Artifacts")](https://codewizards.co/jenkins/view/intellihouse/job/org.openhab.binding.intellihouse/lastSuccessfulBuild/). Right now, these are:
+Download the [tar.gz file here from our build server (under "Build Artifacts")](https://codewizards.co/jenkins/view/intellihouse/job/org.openhab.binding.intellihouse/lastSuccessfulBuild/).
 
-* bcpg-1.56.0.jar
-* bcprov-1.56.0.jar
-* house.intelli.core-0.9.0-SNAPSHOT.jar
-* org.apache.commons.collections4-4.0.0.jar
-* org.openhab.binding.intellihouse-2.1.0-SNAPSHOT.jar
-* org.apache.felix.fileinstall-3.4.0.jar
-* house.intelli.pgp-0.9.0-SNAPSHOT.jar
-* org.bouncycastle.openpgp.wot-1.56.0.jar 
-
-Install them by simply dropping them into your `${openhab}/addons/` directory.
+Extract this archive so that the JARs in its `addons/` end up in your `${openhab}/addons/` directory.
 
 ## Download and install Raspberry Pi software
 
