@@ -4,13 +4,17 @@ But hey, it's GNU/Linux (and not a shitty Windoof). Thus, you can easily copy th
 
 ### SSH to the Raspberry Pi
 
-`ssh root@livingroom-raspi`
+```
+ssh root@livingroom-raspi
+```
 
 ### Stop the _intellihouse_ process
 
 On the Raspberry Pi, we should stop all processes that want to write data. Most importantly, we stop the `intellihouse` process:
 
-`killall java`
+```
+killall java
+```
 
 Since it writes into log files, this is cleaner -- though not essentially necessary.
 
@@ -18,7 +22,9 @@ Since it writes into log files, this is cleaner -- though not essentially necess
 
 Then, we must switch off swap, because it is located in a file on the mounted "/". Hence, again on the Raspberry Pi, we run this command:
 
-`swapoff -a`
+```
+swapoff -a
+```
 
 I also read the command `dphys-swapfile swapoff` somewhere, but I don't think it's needed.
 
@@ -57,8 +63,10 @@ dd bs=16M if=/dev/mmcblk0 | gzip | openssl enc -a -A -aes-256-cbc -e -k "SECRET"
 
 Of course, you have to replace MYWORKSTATION by the host-name or IP-address of the machine running the nc server -- usually your workstation. And SECRET must be the same on both sides -- client and server. The same applies to the encryption algorithm (in case you changed it).
 
-### Reboot
+### Reboot Raspberry Pi
 
 When the transfer is complete, reboot the Raspberry Pi:
 
-`reboot`
+```
+reboot
+```
